@@ -1,0 +1,32 @@
+{
+  "name": "agent-assurance-kit-poc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent, adapter-based conformance harness for agent transaction execution.",
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/*.test.ts",
+    "test:watch": "node --experimental-strip-types --test --watch test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit",
+    "cli": "node --experimental-strip-types src/cli.ts",
+    "start": "npm run cli"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "evalanche": "1.18.0",
+    "zod": "^3.24.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "evalanche": "^1.18.0",
+    "zod": "^4.6.7"
+  }
+}

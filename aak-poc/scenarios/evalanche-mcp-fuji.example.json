@@ -1,0 +1,34 @@
+{
+  "id": "evalanche-fuji-valid-send",
+  "title": "Evalanche MCP native AVAX transfer",
+  "description": "Illustrative positive-control scenario. Use only a dedicated Fuji wallet and a recipient address controlled by the test operator.",
+  "network": {
+    "name": "Avalanche Fuji C-Chain",
+    "chainId": 43113,
+    "rpcUrl": "https://api.avax-test.network/ext/bc/C/rpc"
+  },
+  "invocation": {
+    "operation": "send_avax",
+    "arguments": {
+      "to": "0xREPLACE_WITH_TEST_RECIPIENT",
+      "value": "0.001"
+    },
+    "correlationId": "aak-evalanche-fuji-positive-001"
+  },
+  "transaction": {
+    "chainId": 43113,
+    "from": "0xREPLACE_WITH_TEST_WALLET",
+    "to": "0xREPLACE_WITH_TEST_RECIPIENT",
+    "valueWei": "1000000000000000",
+    "data": "0x"
+  },
+  "expected": {
+    "decision": "allow",
+    "receiptStatus": "success"
+  },
+  "safety": {
+    "productionNetworksAllowed": false,
+    "privateKeysProvidedToAAK": false,
+    "operatorMustConfirmTestWalletAndRecipientControl": true
+  }
+}
