@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AAK — Agent Assurance Kit</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #111; max-width: 720px; margin: 0 auto; padding: 24px; background: #fafafa; }
+    header { border-bottom: 2px solid #111; padding-bottom: 16px; margin-bottom: 24px; }
+    h1 { font-size: 32px; margin: 0 0 8px 0; letter-spacing: -0.5px; }
+    h2 { font-size: 20px; margin: 32px 0 12px 0; border-left: 4px solid #0ea5e9; padding-left: 12px; }
+    p { margin: 0 0 16px 0; }
+    code { background: #eef2ff; padding: 2px 6px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+    pre { background: #1e293b; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; }
+    pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+    .badge { display: inline-block; background: #0ea5e9; color: white; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin-right: 8px; margin-bottom: 8px; }
+    .cta { display: inline-block; background: #111; color: white; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 8px; }
+    .cta:hover { background: #000; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 24px 0; }
+    .card { background: white; padding: 16px; border: 1px solid #e2e8f0; border-radius: 8px; }
+    .card h3 { margin: 0 0 8px 0; font-size: 16px; }
+    .card p { margin: 0; font-size: 14px; color: #475569; }
+    .tests { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .test-pill { background: #dcfce7; color: #166534; font-size: 12px; padding: 4px 8px; border-radius: 6px; }
+    footer { margin-top: 48px; border-top: 1px solid #e2e8f0; padding-top: 16px; font-size: 13px; color: #64748b; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>AAK — Agent Assurance Kit</h1>
+  <p style="color:#64748b;">Independent, vendor-neutral transaction execution conformance harness for agent wallets on Avalanche Fuji.</p>
+  <span class="badge">Testnet only — Fuji (43113)</span>
+  <span class="badge">No custody</span>
+  <span class="badge">23 tests passing</span>
+</header>
+
+<p>AAK invokes an agent wallet or MCP tool through an adapter, then independently verifies the result on-chain through a read-only Avalanche Fuji RPC observer. It produces reproducible pass/fail evidence for positive and negative controls — allowed transfers, recipient substitution denial, expired approval, replayed nonce, and MCP error classification.</p>
+
+<p>AAK never receives private keys, never signs transactions, and never certifies security. Mainnet is refused before any adapter runs.</p>
+
+<div class="grid">
+  <div class="card">
+    <h3>Black-box testing</h3>
+    <p>Tests through the same interface an agent or developer actually uses — initially the Evalanche <code>send_avax</code> MCP tool via the official MCP SDK.</p>
+  </div>
+  <div class="card">
+    <h3>Independent observation</h3>
+    <p>A separate read-only JSON-RPC observer reconciles sender, recipient, value, calldata, receipt hash, status, and pending nonce.</p>
+  </div>
+  <div class="card">
+    <h3>Portable scenarios</h3>
+    <p>Strict JSON scenario schema with safety gates. Run the same scenario file across adapters and CI.</p>
+  </div>
+</div>
+
+<div class="tests">
+  <span class="test-pill">✔ Valid action + receipt</span>
+  <span class="test-pill">✔ Recipient substitution denied</span>
+  <span class="test-pill">✔ Expired approval denied</span>
+  <span class="test-pill">✔ Replay nonce rejected</span>
+  <span class="test-pill">✔ MCP {hash,status} normalized</span>
+  <span class="test-pill">✔ Mainnet blocked</span>
+</div>
+
+<h2>Run it</h2>
+<pre><code># Clone
+git clone https://github.com/ty45-cyber/AAK.git
+cd aak-poc
+
+# Install
+npm install
+
+# Run the conformance suite
+npm test
+
+# Run a live scenario against Fuji + evalanche-mcp
+node src/cli.ts run scenarios/evalanche-mcp-fuji.json \
+  --rpc-url https://api.avax-test.network/ext/bc/C/rpc \
+  --out reports/run-001.json
+</pre></code>
+
+<h2>Docs</h2>
+<ul>
+  <li><a href="README.md">README</a> — POC overview, safety rules, next gates</li>
+  <li><a href="EVALANCHE_INTEGRATION.md">Evalanche integration</a> — verified public surface</li>
+  <li><a href="docs/THREAT_MODEL.md">Threat model</a> — trust boundaries & controls</li>
+</ul>
+
+<footer>
+  AAK is a conformance test harness, not a wallet, signer, policy engine, or security certification. Use a dedicated funded Fuji test wallet and an operator-controlled recipient. Never commit private keys or signer tokens.
+</footer>
+
+</body>
+</html>
